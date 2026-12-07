@@ -4,7 +4,7 @@ Browser test builds of **Grok & Goblin: Neon Canyon**. The game source lives in 
 
 **Play:** <https://chexwave.github.io/neon-canyon/>
 
-The current build is **0.1.1-m1.1** (Godot 4.7.2, single-threaded web export). Version history and the update steps are in [`builds/README.md`](builds/README.md).
+The current build is **0.1.2-m1.2** (Godot 4.7.2, single-threaded web export). Version history and the update steps are in [`builds/README.md`](builds/README.md).
 
 ## What is published
 
@@ -16,12 +16,4 @@ The current build is **0.1.1-m1.1** (Godot 4.7.2, single-threaded web export). V
 
 The page is set up for phones: viewport (including `viewport-fit=cover`), a fixed fullscreen canvas, and a portrait hint. The game viewport is 1280×720 with handheld orientation `sensor_landscape`, so the hint asks for landscape and does not block touch input.
 
-## First deploy
-
-This token cannot create the Pages site. `enablement: true` tries, and fails, until an owner turns Pages on once:
-
-**Settings → Pages → Build and deployment → Source → GitHub Actions**
-
-Then re-run **Deploy GitHub Pages** (or push to `main` again). After that, replacing `docs/` and pushing is enough.
-
-If the deploy job then fails with a permissions error on `pages: write`, set **Settings → Actions → General → Workflow permissions** to **Read and write permissions**.
+Pages is already set to **GitHub Actions**, so replacing `docs/` and pushing to `main` deploys the new export. If a deploy fails because `pages: write` was dropped, set **Settings → Actions → General → Workflow permissions** to **Read and write permissions**.
