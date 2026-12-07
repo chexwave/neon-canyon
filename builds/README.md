@@ -6,6 +6,7 @@ This directory is only the version log. Do not commit a second copy of the expor
 
 | Version | Godot | Web export | Published files | Wasm |
 | --- | --- | --- | --- | --- |
+| 0.1.2.1-m1.2.1 | 4.7.2 | Single-threaded. No SharedArrayBuffer. Viewport 1280×720, stretch `viewport` / `expand`, handheld orientation `sensor_landscape`. Fixed walk and run cycles. | `docs/` | Engine wasm unchanged, 37,902,138 bytes, SHA-256 `11ea19645368f8e73cf337b59cfd7ceeb4ebb51f7a3bbf77d1a5c3ddfedbc522`. Pack `index.pck` 2,096,948 bytes, SHA-256 `b16649009b94aac5029e5a3eb962183b6eee2dbd06ebc18ef9bd9f514bae7526`. |
 | 0.1.2-m1.2 | 4.7.2 | Single-threaded. No SharedArrayBuffer. Viewport 1280×720, stretch `viewport` / `expand`, handheld orientation `sensor_landscape`. M1.2 visuals pass: skinned Goblin and Grok-9 models, canyon art polish. | `docs/` | Engine wasm unchanged, 37,902,138 bytes, SHA-256 `11ea19645368f8e73cf337b59cfd7ceeb4ebb51f7a3bbf77d1a5c3ddfedbc522`. Pack `index.pck` 1,358,412 bytes, SHA-256 `b2b8ac91e796d3683b25dd2db6ce2610c4c75ecce50dccbf3ed1cb94c9afc61f`. |
 | 0.1.1-m1.1 | 4.7.2 | Single-threaded. No SharedArrayBuffer. Viewport 1280×720, stretch `viewport` / `expand`, handheld orientation `sensor_landscape`. | `docs/` (replaced) | 37,902,138 bytes. SHA-256 `11ea19645368f8e73cf337b59cfd7ceeb4ebb51f7a3bbf77d1a5c3ddfedbc522`. Pack was 99,200 bytes. |
 
