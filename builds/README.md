@@ -1,0 +1,19 @@
+# Builds
+
+The playable site is the current export in [`docs/`](../docs/). GitHub Pages serves that folder at <https://chexwave.github.io/neon-canyon/>.
+
+This directory is only the version log. Do not commit a second copy of the export here.
+
+| Version | Godot | Web export | Published files | Wasm |
+| --- | --- | --- | --- | --- |
+| 0.1.1-m1.1 | 4.7.2 | Single-threaded. No SharedArrayBuffer. Viewport 1280×720, stretch `viewport` / `expand`, handheld orientation `sensor_landscape`. | `docs/` | 37,902,138 bytes. SHA-256 `11ea19645368f8e73cf337b59cfd7ceeb4ebb51f7a3bbf77d1a5c3ddfedbc522` |
+
+37,902,138 bytes is under GitHub’s 100 MB file limit (and under the 50 MB warning). The wasm is a normal git blob. Do not put it on Git LFS: Pages serves the file in the repository, not the LFS pointer.
+
+## Update the site
+
+1. Export **Web** from Godot with thread support off. A threaded export needs `Cross-Origin-Opener-Policy` and `Cross-Origin-Embedder-Policy`, and GitHub Pages cannot send those headers, so the game would stop on the missing-features screen.
+2. Replace the Godot files in `docs/` (`index.html`, `index.js`, `index.wasm`, `index.pck`, `index.png`, `index.icon.png`, `index.apple-touch-icon.png`, `index.audio.worklet.js`, `index.audio.position.worklet.js`). Leave `docs/.nojekyll` in place.
+3. The exporter overwrites `index.html`. Put back the block marked `neon-canyon: mobile` (viewport, fullscreen page CSS, portrait landscape hint) and the `<div id="landscape-hint">` inside `<body>`. The project asks for landscape (`sensor_landscape`); the hint is non-blocking.
+4. Add a row to the table above and to the versions list in the root README. Record the wasm byte size and SHA-256 (`sha256sum docs/index.wasm`).
+5. Commit and push to `main`. [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) uploads `docs/` and deploys it. No other copy step.
