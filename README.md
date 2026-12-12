@@ -4,7 +4,7 @@ Browser test builds of **Grok & Goblin: Neon Canyon**. The game source lives in 
 
 **Play:** <https://chexwave.github.io/neon-canyon/>
 
-The current build is **0.1.2.1-m1.2.1** (Godot 4.7.2, single-threaded web export). Version history and the update steps are in [`builds/README.md`](builds/README.md).
+The current build is **0.1.3-m1.3** (Godot 4.7.2, single-threaded web export). Version history and the update steps are in [`builds/README.md`](builds/README.md).
 
 ## What is published
 
