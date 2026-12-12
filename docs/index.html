@@ -67,6 +67,23 @@ body {
 		pointer-events: none;
 	}
 }
+/* Short build id so a phone can show which export actually loaded. */
+#build-badge {
+	position: fixed;
+	z-index: 40;
+	top: calc(0.4rem + env(safe-area-inset-top));
+	left: calc(0.5rem + env(safe-area-inset-left));
+	margin: 0;
+	padding: 0;
+	color: rgba(246, 241, 255, 0.62);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.72rem;
+	line-height: 1;
+	letter-spacing: 0.02em;
+	pointer-events: none;
+	user-select: none;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+}
 /* neon-canyon: mobile end */
 
 #canvas:focus {
@@ -143,6 +160,7 @@ body {
 	</head>
 	<body>
 		<div id="landscape-hint" role="status">Rotate to landscape to play.</div>
+		<div id="build-badge">v0.1.3.1</div>
 		<canvas id="canvas">
 			Your browser does not support the canvas tag.
 		</canvas>
@@ -157,9 +175,9 @@ body {
 			<div id="status-notice"></div>
 		</div>
 
-		<script src="index.js"></script>
+		<script src="index.js?v=0.1.3.1-m1.3.1"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1784132,"index.wasm":37902138},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck?v=0.1.3.1-m1.3.1":1784132,"index.wasm":37902138},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index.pck?v=0.1.3.1-m1.3.1"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 

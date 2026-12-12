@@ -18,6 +18,11 @@ This directory is only the version log. Do not commit a second copy of the expor
 
 1. Export **Web** from Godot with thread support off. A threaded export needs `Cross-Origin-Opener-Policy` and `Cross-Origin-Embedder-Policy`, and GitHub Pages cannot send those headers, so the game would stop on the missing-features screen.
 2. Replace the Godot files in `docs/` (`index.html`, `index.js`, `index.wasm`, `index.pck`, `index.png`, `index.icon.png`, `index.apple-touch-icon.png`, `index.audio.worklet.js`, `index.audio.position.worklet.js`). Leave `docs/.nojekyll` in place.
-3. The exporter overwrites `index.html`. Put back the block marked `neon-canyon: mobile` (viewport, fullscreen page CSS, portrait landscape hint) and the `<div id="landscape-hint">` inside `<body>`. The project asks for landscape (`sensor_landscape`); the hint is non-blocking.
-4. Add a row to the table above and to the versions list in the root README. Record the wasm byte size and SHA-256 (`sha256sum docs/index.wasm`).
-5. Commit and push to `main`. [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) uploads `docs/` and deploys it. No other copy step.
+3. The exporter overwrites `index.html`. Put back the block marked `neon-canyon: mobile` (viewport, fullscreen page CSS, portrait landscape hint, `#build-badge`) and the hint and badge elements inside `<body>`. The project asks for landscape (`sensor_landscape`); the hint is non-blocking. The badge is `pointer-events: none` and shows the short version (`v0.1.3.1`).
+4. Cache-bust the files a phone would otherwise keep. Godot’s `Engine.startGame` fetches `mainPack` and looks up that exact string in `fileSizes` (a missing key makes the progress total unknown). Set all of these to the new version, for example `0.1.3.1-m1.3.1`:
+   - `<script src="index.js?v=VERSION">`
+   - `"mainPack": "index.pck?v=VERSION"`
+   - `"fileSizes": { "index.pck?v=VERSION": <pck bytes>, "index.wasm": <wasm bytes> }`
+   The wasm URL stays `index.wasm` because `executable` is still `index`. The engine binary has not changed between these builds, so that cache is fine. The pack must carry `?v=`.
+5. Add a row to the table above and to the versions list in the root README. Record the wasm byte size and SHA-256 (`sha256sum docs/index.wasm`).
+6. Commit and push to `main`. [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) uploads `docs/` and deploys it. No other copy step.
