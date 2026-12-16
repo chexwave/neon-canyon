@@ -46,6 +46,11 @@ jobs:
         with:
           path: docs
 
+      # deploy-pages looks up the artifact immediately. GitHub has been
+      # returning zero artifacts for a fraction of a second after upload.
+      - name: Wait for the Pages artifact
+        run: sleep 20
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
