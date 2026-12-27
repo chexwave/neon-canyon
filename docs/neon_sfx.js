@@ -85,13 +85,25 @@
       tone("triangle", 140, 0.08, 0.004, 0.02, 0.05, 90);
     },
     jump: function () {
-      tone("sine", 220, 0.16, 0.01, 0.04, 0.16, 520);
-      tone("triangle", 440, 0.08, 0.02, 0.03, 0.12, 760);
+      tone("sine", 180, 0.12, 0.008, 0.03, 0.08, 140);
+      setTimeout(function () {
+        tone("sine", 260, 0.16, 0.01, 0.04, 0.16, 620);
+        tone("triangle", 520, 0.08, 0.02, 0.03, 0.12, 860);
+      }, 40);
     },
     djump: function () {
-      tone("sine", 360, 0.14, 0.008, 0.03, 0.14, 880);
-      tone("triangle", 990, 0.1, 0.01, 0.04, 0.16, 1480);
-      chord([784, 988, 1175], "sine", 0.07, 0.04, 0.08);
+      tone("sine", 360, 0.14, 0.008, 0.03, 0.14, 980);
+      tone("triangle", 990, 0.1, 0.01, 0.04, 0.16, 1580);
+      chord([784, 988, 1175, 1568], "sine", 0.07, 0.035, 0.08);
+    },
+    land: function () {
+      noise(0.16, 0.003, 0.02, 0.07, 360);
+      tone("triangle", 120, 0.1, 0.004, 0.02, 0.06, 70);
+    },
+    swap: function () {
+      tone("sine", 420, 0.12, 0.008, 0.04, 0.1, 760);
+      setTimeout(function () { tone("triangle", 640, 0.1, 0.008, 0.04, 0.12, 980); }, 70);
+      setTimeout(function () { chord([523, 659, 784], "sine", 0.07, 0.04, 0.08); }, 120);
     },
     scan: function () {
       tone("sine", 880, 0.12, 0.008, 0.04, 0.1);
@@ -137,25 +149,29 @@
     airhorn: function () {
       function blast(delay) {
         setTimeout(function () {
-          tone("sawtooth", 220, 0.16, 0.01, 0.16, 0.08);
-          tone("square", 277, 0.1, 0.01, 0.16, 0.08);
+          tone("sawtooth", 196, 0.18, 0.008, 0.18, 0.1);
+          tone("square", 247, 0.12, 0.008, 0.18, 0.1);
+          tone("sawtooth", 311, 0.08, 0.01, 0.14, 0.08);
         }, delay);
       }
       blast(0);
-      blast(220);
-      blast(440);
+      blast(200);
+      blast(400);
     },
     disco: function () {
-      chord([196, 247, 294, 392], "square", 0.08, 0.09, 0.1);
-      setTimeout(function () { chord([220, 277, 330, 440], "triangle", 0.08, 0.09, 0.1); }, 280);
+      chord([196, 247, 294, 392], "square", 0.09, 0.08, 0.12);
+      setTimeout(function () { chord([220, 277, 330, 440], "triangle", 0.09, 0.08, 0.12); }, 240);
+      setTimeout(function () { chord([262, 330, 392, 523], "square", 0.08, 0.07, 0.1); }, 480);
     },
     glitch: function () {
-      tone("square", 1400, 0.1, 0.004, 0.03, 0.04, 180);
-      setTimeout(function () { tone("sawtooth", 90, 0.12, 0.004, 0.04, 0.08, 40); }, 40);
-      noise(0.14, 0.003, 0.04, 0.08, 2400);
+      tone("square", 1600, 0.11, 0.003, 0.03, 0.04, 140);
+      setTimeout(function () { tone("sawtooth", 80, 0.13, 0.003, 0.04, 0.08, 36); }, 36);
+      setTimeout(function () { tone("square", 920, 0.08, 0.003, 0.02, 0.05, 220); }, 80);
+      noise(0.16, 0.003, 0.05, 0.1, 2400);
     },
     flex: function () {
-      chord([196, 247, 330, 392], "sawtooth", 0.1, 0.02, 0.22);
+      tone("sine", 140, 0.1, 0.01, 0.04, 0.08, 90);
+      setTimeout(function () { chord([196, 247, 330, 392, 494], "sawtooth", 0.1, 0.025, 0.2); }, 50);
     },
     click: function () {
       tone("triangle", 1400, 0.08, 0.003, 0.012, 0.04, 900);

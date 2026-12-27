@@ -6,6 +6,7 @@ This directory is only the version log. Do not commit a second copy of the expor
 
 | Version | Godot | Web export | Published files | Wasm |
 | --- | --- | --- | --- | --- |
+| 0.4.4-m4.4 | 4.7.2 | Single-threaded. No SharedArrayBuffer. Cache-bust `?v=0.4.4` on `index.js`, `neon_sfx.js`, `index.pck` (25,361,064 bytes), and `index.wasm` (39,514,754 bytes). | `docs/` | Wasm 39,514,754 bytes, SHA-256 `fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0`. Pack `index.pck` 25,361,064 bytes, SHA-256 `09eeb394daa3fd6c3a52952e122b5d02369628124c12177abb517637109c4a85`. |
 | 0.4.3-m4.3 | 4.7.2 | Single-threaded. No SharedArrayBuffer. Expanded 5-district Neon Canyon world. Cache-bust `?v=0.4.3` on `index.js`, `index.pck` (25,328,524 bytes), and `index.wasm` (37,902,138 bytes). The page also loads `neon_sfx.js`. The wasm is byte-for-byte the same file as v0.3.7. | `docs/` | Wasm 37,902,138 bytes, SHA-256 `11ea19645368f8e73cf337b59cfd7ceeb4ebb51f7a3bbf77d1a5c3ddfedbc522`. Pack `index.pck` 25,328,524 bytes, SHA-256 `7537739d155be2ee4385a150b7e778c2d51e7b9647d700ec99c91bee8690dfb8`. |
 | 0.4.2-m4.2 | 4.7.2 | Single-threaded. No SharedArrayBuffer. Cache-bust `?v=0.4.2` on `index.js`, `index.pck` (25,312,536 bytes), and `index.wasm` (37,902,138 bytes). The page also loads `neon_sfx.js`. The wasm is byte-for-byte the same file as v0.3.7. | `docs/` | Wasm 37,902,138 bytes, SHA-256 `11ea19645368f8e73cf337b59cfd7ceeb4ebb51f7a3bbf77d1a5c3ddfedbc522`. Pack `index.pck` 25,312,536 bytes, SHA-256 `83b87e1027a9529cb1d65f7881130e61a8e85db72394aa539d16030120ef9faa`. |
 | 0.4.1-m4.1 | 4.7.2 | Single-threaded. No SharedArrayBuffer. Cache-bust `?v=0.4.1` on `index.js`, `index.pck` (25,310,648 bytes), and `index.wasm` (37,902,138 bytes). The page also loads `neon_sfx.js`. The wasm is byte-for-byte the same file as v0.3.7. | `docs/` | Wasm 37,902,138 bytes, SHA-256 `11ea19645368f8e73cf337b59cfd7ceeb4ebb51f7a3bbf77d1a5c3ddfedbc522`. Pack `index.pck` 25,310,648 bytes, SHA-256 `09ed46bf9809fd0cc568d0e21e45ec89aaef95d68dbeb02bed2455c20aab2095`. |
@@ -43,11 +44,11 @@ This directory is only the version log. Do not commit a second copy of the expor
 
 1. Export **Web** from Godot with thread support off. A threaded export needs `Cross-Origin-Opener-Policy` and `Cross-Origin-Embedder-Policy`, and GitHub Pages cannot send those headers, so the game would stop on the missing-features screen.
 2. Replace the Godot files in `docs/` (`index.html`, `index.js`, `index.wasm`, `index.pck`, `index.png`, `index.icon.png`, `index.apple-touch-icon.png`, `index.audio.worklet.js`, `index.audio.position.worklet.js`). Leave `docs/.nojekyll` in place.
-3. The exporter overwrites `index.html`. Put back the block marked `neon-canyon: mobile` (viewport, fullscreen page CSS, portrait landscape hint, `#build-badge`) and the hint and badge elements inside `<body>`. The project asks for landscape (`sensor_landscape`); the hint is non-blocking. The badge is `pointer-events: none` and shows the short version (`v0.4.3`). Do not set `#canvas` width or height in that block: Godot sizes the element in CSS pixels and the backing store in device pixels.
-4. Keep the export’s cache-bust query. From 0.1.5.2 the shell and `index.js` already use `?v=`, for example `0.4.3`:
-   - `<script src="index.js?v=VERSION">`
+3. The exporter overwrites `index.html`. Put back the block marked `neon-canyon: mobile` (viewport, fullscreen page CSS, portrait landscape hint, `#build-badge`) and the hint and badge elements inside `<body>`. The project asks for landscape (`sensor_landscape`); the hint is non-blocking. The badge is `pointer-events: none` and shows the short version (`v0.4.4`). Do not set `#canvas` width or height in that block: Godot sizes the element in CSS pixels and the backing store in device pixels.
+4. Keep the cache-bust query on the shell and `index.js`, for example `0.4.4`:
+   - `<script src="index.js?v=VERSION">` and `<script src="neon_sfx.js?v=VERSION">`
    - `"mainPack": "index.pck?v=VERSION"` (fetched as that URL, stored as `index.pck`)
    - `"fileSizes": { "index.pck?v=VERSION": <pck bytes>, "index.wasm?v=VERSION": <wasm bytes> }`
-   `Engine.load` looks up `index.wasm?v=VERSION` and fetches that URL. A missing key makes the progress total unknown.
+   `Engine.load` looks up `index.wasm?v=VERSION` and fetches that URL. A missing key makes the progress total unknown. If a fresh export omits `?v=`, put those queries back in `index.html` and `index.js`.
 5. Add a row to the table above and to the versions list in the root README. Record the wasm byte size and SHA-256 (`sha256sum docs/index.wasm`).
 6. Commit and push to `main`. [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) uploads `docs/` and deploys it. No other copy step.

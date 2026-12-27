@@ -4,13 +4,13 @@ Browser test builds of **Grok & Goblin: Neon Canyon**. The game source lives in 
 
 **Play:** <https://chexwave.github.io/neon-canyon/>
 
-The current build is **0.4.3-m4.3** (Godot 4.7.2, single-threaded web export). Version history and the update steps are in [`builds/README.md`](builds/README.md).
+The current build is **0.4.4-m4.4** (Godot 4.7.2, single-threaded web export). Version history and the update steps are in [`builds/README.md`](builds/README.md).
 
 ## What is published
 
 [`docs/`](docs/) is the site. `index.html` is the game. [`.github/workflows/pages.yml`](.github/workflows/pages.yml) deploys that folder on every push to `main` (`actions/configure-pages` with `enablement: true`, `actions/upload-pages-artifact`, `actions/deploy-pages`).
 
-`docs/index.wasm` is 37,902,138 bytes, under GitHub’s 100 MB limit, stored as a normal git file. Git LFS is not used, because Pages would serve the pointer text instead of the wasm.
+`docs/index.wasm` is 39,514,754 bytes, under GitHub’s 100 MB limit, stored as a normal git file. Git LFS is not used, because Pages would serve the pointer text instead of the wasm.
 
 `docs/.nojekyll` is there so a branch-based Pages source would not run Jekyll over the export. The Actions deploy does not run Jekyll either.
 
